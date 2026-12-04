@@ -1,0 +1,12 @@
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    eno1:
+      mtu: 9000
+      addresses:
+        - 2001:db8:1:1::10/64
+      routes:
+        - to: ::/0
+          via: 2001:db8:1:1::1
+  renderer: networkd
+  version: 2

@@ -1,0 +1,15 @@
+---
+- hosts: Fabric
+  connection: network_cli
+  gather_facts: no
+  collections:
+    - cisco.nxos
+  tasks:
+
+    - name: no shutdown interface connected to server
+      nxos_interfaces:
+        config:
+          - name: "{{ server1_int1 }}"
+            description: Configured by Ansible
+            enabled: true
+            mode: layer3
